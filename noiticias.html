@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notícias do Batman</title>
+<style>
+/* Fundo escuro */
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #0d0d0d;
+    color: #f0f0f0;
+    overflow-x: hidden;
+}
+
+/* Cabeçalho */
+header {
+    text-align: center;
+    padding: 20px;
+    background-color: #111;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+header h1 {
+    margin: 0 0 10px;
+    font-size: 2em;
+    color: #ffd700;
+}
+header input {
+    padding: 10px;
+    width: 80%;
+    max-width: 400px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+/* Recentes slider */
+.recent-news {
+    padding: 20px;
+    background-color: #111;
+    color: #ffd700;
+}
+.recent-news h2 {
+    margin-bottom: 10px;
+    text-align: center;
+}
+.slider-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.slider {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    gap: 15px;
+    padding: 10px;
+}
+.slider::-webkit-scrollbar { display: none; }
+.slide-btn {
+    background-color: transparent;
+    border: none;
+    color: #ffd700;
+    font-size: 2em;
+    cursor: pointer;
+    z-index: 100;
+}
+.slide-btn.left { margin-right: 10px; }
+.slide-btn.right { margin-left: 10px; }
+.slider .news-card {
+    flex: 0 0 auto;
+    width: 200px;
+    background-color: #1c1c1c;
+    border-radius: 10px;
+    padding: 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.slider .news-card img {
+    width: 100%;
+    border-radius: 10px;
+    transition: transform 0.5s, box-shadow 0.5s;
+}
+.slider .news-card:hover img {
+    transform: scale(1.05) rotate(2deg);
+    box-shadow: 0 0 15px #ffd700;
+}
+
+/* Notícias principais */
+#news-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+.news-card {
+    background-color: #1c1c1c;
+    border-radius: 10px;
+    width: 300px;
+    padding: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+}
+.news-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px #ffd700;
+}
+.news-card img {
+    width: 100%;
+    border-radius: 10px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: transform 0.5s, opacity 0.5s;
+    animation: float 4s ease-in-out infinite;
+}
+.news-card img:hover {
+    transform: scale(1.05) rotate(2deg);
+    box-shadow: 0 0 15px #ffd700;
+}
+.news-card img.visible { opacity:1; transform: translateY(0); }
+.news-card h2, .news-card h3 { font-size: 1.2em; margin:10px 0; }
+.news-card p { font-size: 0.9em; }
+.news-card a { color:#ffd700; text-decoration:none; font-weight:bold; }
+.news-card a:hover { text-decoration: underline; }
+
+/* Animação flutuação */
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  max-width: 800px; /* largura máxima */
+  margin: 20px auto; /* centralizado */
+  height: 0;
+  padding-bottom: 56.25%; /* proporção 16:9 */
+}
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🦇 Notícias do Batman</h1>
+ 
+</header>
+
+
+
+<!-- Seção Recentes -->
+<section class="recent-news">
+    <h2>📰 Recentes</h2>
+    <div class="slider-container">
+        <button class="slide-btn left">&#10094;</button>
+        <div class="slider">
+            <div class="news-card" data-title="Novo filme do Batman">
+                <a href="https://www.imdb.com/title/tt1877830/" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/en/8/8c/The_Batman_film_poster.jpg" alt="Novo filme do Batman"></a>
+                <h3><a href="https://www.imdb.com/title/tt1877830/" target="_blank">Novo filme do Batman</a></h3>
+            </div>
+            <div class="news-card" data-title="HQ Batman: Under the Red Hood">
+                <a href="https://www.dccomics.com/comics/batman-under-the-red-hood-2004" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/en/5/5a/Batman_Under_the_Red_Hood.jpg" alt="HQ Red Hood"></a>
+                <h3><a href="https://www.dccomics.com/comics/batman-under-the-red-hood-2004" target="_blank">HQ Red Hood</a></h3>
+            </div>
+            <div class="news-card" data-title="Batman: Court of Owls">
+                <a href="https://www.dccomics.com/graphic-novels/batman-the-court-of-owls-2012" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Batman_Court_of_the_Owls.jpg" alt="Court of Owls"></a>
+                <h3><a href="https://www.dccomics.com/graphic-novels/batman-the-court-of-owls-2012" target="_blank">Court of Owls</a></h3>
+            </div>
+            <div class="news-card" data-title="Batman: Zero Year">
+                <a href="https://www.dccomics.com/graphic-novels/batman-zero-year-2013" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/en/e/e4/Batman_Zero_Year.jpg" alt="Zero Year"></a>
+                <h3><a href="https://www.dccomics.com/graphic-novels/batman-zero-year-2013" target="_blank">Zero Year</a></h3>
+            </div>
+            <div class="news-card" data-title="Batman: Arkham Knight">
+                <a href="https://www.rockstargames.com/arkhamknight" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/en/f/fd/Batman_Arkham_Knight_cover.jpg" alt="Arkham Knight"></a>
+                <h3><a href="https://www.rockstargames.com/arkhamknight" target="_blank">Arkham Knight</a></h3>
+            </div>
+        </div>
+        <button class="slide-btn right">&#10095;</button>
+    </div>
+</section>
+
+<!-- Notícias principais -->
+<main id="news-container">
+    <div class="news-card" data-title="Novo filme do Batman anunciado">
+        <a href="https://www.imdb.com/title/tt1877830/" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/en/8/8c/The_Batman_film_poster.jpg" alt="Novo filme do Batman"></a>
+        <h2><a href="https://www.imdb.com/title/tt1877830/" target="_blank">Novo filme do Batman anunciado</a></h2>
+        <p>O próximo filme do Batman promete novas aventuras sombrias na cidade de Gotham.</p>
+    </div>
+    <div class="news-card" data-title="HQ Batman: Under the Red Hood">
+        <a href="https://www.dccomics.com/comics/batman-under-the-red-hood-2004" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/en/5/5a/Batman_Under_the_Red_Hood.jpg" alt="HQ Red Hood"></a>
+        <h2><a href="https://www.dccomics.com/comics/batman-under-the-red-hood-2004" target="_blank">HQ Batman: Under the Red Hood</a></h2>
+        <p>Jason Todd retorna como Red Hood em uma história épica do Batman.</p>
+    </div>
+    <div class="news-card" data-title="Batman: Court of Owls">
+        <a href="https://www.dccomics.com/graphic-novels/batman-the-court-of-owls-2012" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Batman_Court_of_the_Owls.jpg" alt="Batman Court of Owls"></a>
+        <h2><a href="https://www.dccomics.com/graphic-novels/batman-the-court-of-owls-2012" target="_blank">Batman: Court of Owls</a></h2>
+        <p>Batman enfrenta uma sociedade secreta em Gotham que controla a cidade há séculos.</p>
+    </div>
+    <div class="news-card" data-title="Batman: The Dark Knight Returns">
+        <a href="https://www.dccomics.com/graphic-novels/batman-the-dark-knight-returns-1986" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/en/6/67/Dark_Knight.jpg" alt="The Dark Knight Returns"></a>
+        <h2><a href="https://www.dccomics.com/graphic-novels/batman-the-dark-knight-returns-1986" target="_blank">Batman: The Dark Knight Returns</a></h2>
+        <p>Frank Miller traz uma das histórias mais icônicas do Batman moderno.</p>
+    </div>
+    <div class="news-card" data-title="Batman: Arkham Knight game">
+        <a href="https://www.rockstargames.com/arkhamknight" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/en/f/fd/Batman_Arkham_Knight_cover.jpg" alt="Batman Arkham Knight"></a>
+        <h2><a href="https://www.rockstargames.com/arkhamknight" target="_blank">Batman: Arkham Knight</a></h2>
+        <p>O jogo final da trilogia Arkham traz uma Gotham ainda mais perigosa.</p>
+    </div>
+</main>
+
+<script>
+
+
+// Fade-in das imagens
+const images = document.querySelectorAll('.news-card img');
+window.addEventListener('load', () => {
+    images.forEach(img => img.classList.add('visible'));
+});
+
+// Slider horizontal
+const leftBtn = document.querySelector('.slide-btn.left');
+const rightBtn = document.querySelector('.slide-btn.right');
+const slider = document.querySelector('.slider');
+leftBtn.addEventListener('click', () => slider.scrollBy({ left:-220, behavior:'smooth' }));
+rightBtn.addEventListener('click', () => slider.scrollBy({ left:220, behavior:'smooth' }));
+</script>
+
+</body>
+</html>
